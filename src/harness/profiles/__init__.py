@@ -18,9 +18,11 @@ from typing import Any
 from src.harness.base import HarnessError
 from src.harness.profiles.base import HarnessProfile
 from src.harness.profiles.ms_agent import MsAgentProfile
+from src.harness.profiles.opencode import OpencodeProfile
 
 REGISTRY: dict[str, type[HarnessProfile]] = {
     MsAgentProfile.name: MsAgentProfile,
+    OpencodeProfile.name: OpencodeProfile,
 }
 
 

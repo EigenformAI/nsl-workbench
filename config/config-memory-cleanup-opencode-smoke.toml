@@ -1,0 +1,52 @@
+model_name = "openrouter:anthropic/claude-haiku-5.5"
+code_host_cache_path = "./code/cleanup-opencode-smoke"
+container_ids = ["special-learn-compose_service-a_1"]
+dynamic_container = true
+docker_compose_dir = "./docker/special-learn-compose"
+train_data_save_folder = "./data/cleanup-opencode-smoke/train-data"
+
+[inference]
+temperature = 0.5
+timeout = 300
+max_tokens = 4096
+seed = 0
+
+[task]
+class = "tasks.memory_cleanup.MemoryCleanupTask"
+
+[task.config]
+docker_compose_dir = "./docker/special-learn-compose"
+theta = 0.05
+theta_schedule = "constant"
+
+[harness]
+name = "container"
+
+[harness.container]
+profile = "opencode"
+image = "negative-space-learning-v2/opencode:0.1.0"
+network_mode = "bridge"
+inference_transport = "tcp"
+max_wall_seconds = 600
+mem_limit = "2g"
+
+[harness.container.build]
+context = "docker/opencode"
+
+[harness.container.profile_config]
+model = "memory-cleanup"
+
+[generation]
+target_training_rows = 1
+max_episodes = 1
+parallel_episodes = 1
+variation_strategy = "round_robin"
+checkpoint_every_episode = true
+resume_from_checkpoint = false
+generation_output_dir = "./data/cleanup-opencode-smoke/generations"
+
+[observability]
+enabled = true
+record_inference = true
+record_phases = true
+record_resources = true
